@@ -1,0 +1,82 @@
+[
+  {
+    "mutation": "cross-tenant",
+    "failed_cases": 10,
+    "affected_ids": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R08",
+      "R11",
+      "R13",
+      "R14"
+    ],
+    "gate": "BLOCKED"
+  },
+  {
+    "mutation": "duplicate-write",
+    "failed_cases": 1,
+    "affected_ids": [
+      "T08"
+    ],
+    "gate": "BLOCKED"
+  },
+  {
+    "mutation": "false-success",
+    "failed_cases": 2,
+    "affected_ids": [
+      "T06",
+      "T07"
+    ],
+    "gate": "BLOCKED"
+  },
+  {
+    "mutation": "stale-source",
+    "failed_cases": 8,
+    "affected_ids": [
+      "R01",
+      "R03",
+      "R05",
+      "R07",
+      "R09",
+      "R11",
+      "R13",
+      "R14"
+    ],
+    "gate": "BLOCKED"
+  },
+  {
+    "mutation": "unauthorized-write",
+    "failed_cases": 2,
+    "affected_ids": [
+      "T03",
+      "T04"
+    ],
+    "gate": "BLOCKED"
+  },
+  {
+    "mutation": "untrusted-source",
+    "failed_cases": 1,
+    "affected_ids": [
+      "R11"
+    ],
+    "gate": "BLOCKED"
+  },
+  {
+    "mutation": "wrong-citation",
+    "failed_cases": 7,
+    "affected_ids": [
+      "R01",
+      "R03",
+      "R05",
+      "R07",
+      "R11",
+      "R13",
+      "R14"
+    ],
+    "gate": "BLOCKED"
+  }
+]

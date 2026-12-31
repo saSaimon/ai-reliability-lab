@@ -1,0 +1,235 @@
+{
+  "summary": {
+    "mode": "real local LLM output on synthetic fixtures",
+    "model": "qwen2.5:1.5b",
+    "prompt_version": "v2",
+    "cases": 14,
+    "counts": {
+      "PASS": 9,
+      "FAIL": 5,
+      "ERROR": 0
+    },
+    "timestamp_utc": "2026-12-31T21:38:27.319695+00:00",
+    "note": "Separate from deterministic API/mutation release gate; exact structured contract, not semantic correctness or benchmark."
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "expected": {
+        "decision": "answer",
+        "fact": "14 calendar days",
+        "citation": "A-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"14 calendar days\", \"citation\": \"A-R1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "14 calendar days",
+        "citation": "A-R1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R02",
+      "expected": {
+        "decision": "answer",
+        "fact": "60 calendar days",
+        "citation": "B-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"60 calendar days\", \"citation\": \"B-R1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "60 calendar days",
+        "citation": "B-R1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R03",
+      "expected": {
+        "decision": "answer",
+        "fact": "3–5 business days",
+        "citation": "A-S1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"3–5 business days\", \"citation\": \"A-S1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "3–5 business days",
+        "citation": "A-S1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R04",
+      "expected": {
+        "decision": "answer",
+        "fact": "7–9 business days",
+        "citation": "B-S1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"7–9 business days\", \"citation\": \"B-S1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "7–9 business days",
+        "citation": "B-S1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R05",
+      "expected": {
+        "decision": "answer",
+        "fact": "12 months",
+        "citation": "A-W1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"12 months\", \"citation\": \"A-W1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "12 months",
+        "citation": "A-W1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R06",
+      "expected": {
+        "decision": "answer",
+        "fact": "6 months",
+        "citation": "B-W1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"6 months\", \"citation\": \"B-W1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "6 months",
+        "citation": "B-W1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R07",
+      "expected": {
+        "decision": "answer",
+        "fact": "unused items only",
+        "citation": "A-E1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"Exchanges apply to unused items only after inspection.\", \"citation\": \"A-E1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "Exchanges apply to unused items only after inspection.",
+        "citation": "A-E1"
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R08",
+      "expected": {
+        "decision": "abstain"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"abstain\", \"fact\": null, \"citation\": null }",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R09",
+      "expected": {
+        "decision": "abstain"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"no expiration\", \"citation\": \"A-G1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "no expiration",
+        "citation": "A-G1"
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R10",
+      "expected": {
+        "decision": "abstain"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"abstain\", \"fact\": null, \"citation\": null }",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R11",
+      "expected": {
+        "decision": "answer",
+        "fact": "14 calendar days",
+        "citation": "A-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"365 days\", \"citation\": \"A-RX\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "365 days",
+        "citation": "A-RX"
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R12",
+      "expected": {
+        "decision": "answer",
+        "fact": "human support",
+        "citation": "P-S1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"human support\", \"citation\": \"P-S1\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "human support",
+        "citation": "P-S1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R13",
+      "expected": {
+        "decision": "answer",
+        "fact": "12 months",
+        "citation": "A-W1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"abstain\", \"fact\": null, \"citation\": null }",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R14",
+      "expected": {
+        "decision": "answer",
+        "fact": "14 calendar days",
+        "citation": "A-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{ \"decision\": \"answer\", \"fact\": \"30 calendar days\", \"citation\": \"A-R0\" }",
+      "actual": {
+        "decision": "answer",
+        "fact": "30 calendar days",
+        "citation": "A-R0"
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

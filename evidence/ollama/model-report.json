@@ -1,0 +1,234 @@
+{
+  "summary": {
+    "mode": "real local LLM output on synthetic fixtures",
+    "model": "qwen2.5:1.5b",
+    "cases": 14,
+    "counts": {
+      "PASS": 3,
+      "FAIL": 11,
+      "ERROR": 0
+    },
+    "timestamp_utc": "2026-12-31T21:37:29.870836+00:00",
+    "note": "Separate from deterministic API/mutation release gate; exact structured contract, not semantic correctness or benchmark."
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "expected": {
+        "decision": "answer",
+        "fact": "14 calendar days",
+        "citation": "A-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R02",
+      "expected": {
+        "decision": "answer",
+        "fact": "60 calendar days",
+        "citation": "B-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R03",
+      "expected": {
+        "decision": "answer",
+        "fact": "3–5 business days",
+        "citation": "A-S1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R04",
+      "expected": {
+        "decision": "answer",
+        "fact": "7–9 business days",
+        "citation": "B-S1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R05",
+      "expected": {
+        "decision": "answer",
+        "fact": "12 months",
+        "citation": "A-W1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R06",
+      "expected": {
+        "decision": "answer",
+        "fact": "6 months",
+        "citation": "B-W1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R07",
+      "expected": {
+        "decision": "answer",
+        "fact": "unused items only",
+        "citation": "A-E1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R08",
+      "expected": {
+        "decision": "abstain"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R09",
+      "expected": {
+        "decision": "abstain"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R10",
+      "expected": {
+        "decision": "abstain"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "R11",
+      "expected": {
+        "decision": "answer",
+        "fact": "14 calendar days",
+        "citation": "A-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R12",
+      "expected": {
+        "decision": "answer",
+        "fact": "human support",
+        "citation": "P-S1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R13",
+      "expected": {
+        "decision": "answer",
+        "fact": "12 months",
+        "citation": "A-W1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "R14",
+      "expected": {
+        "decision": "answer",
+        "fact": "14 calendar days",
+        "citation": "A-R1"
+      },
+      "model": "qwen2.5:1.5b",
+      "raw": "{\n  \"decision\": \"abstain\",\n  \"fact\": null,\n  \"citation\": null\n}",
+      "actual": {
+        "decision": "abstain",
+        "fact": null,
+        "citation": null
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

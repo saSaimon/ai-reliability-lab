@@ -1,0 +1,29 @@
+name: AI reliability lab
+on:
+  push:
+  pull_request:
+jobs:
+  deterministic-evaluation:
+    strategy:
+      matrix:
+        python: ['3.14', '3.15']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python evaluate.py --output runs/clean
+      - name: Detect deliberately injected defects
+        run: |
+          set +e
+          python evaluate.py --mutation all --output runs/mutated
+          result=$?
+          set -e
+          test "$result" = 1
+          python -c 'import json; s=json.load(open("runs/mutated/report.json"))["summary"]; assert s["gate"] == "BLOCKED" and s["failed"] > 0'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reliability-evidence-python-${{ matrix.python }}
+          path: runs/
