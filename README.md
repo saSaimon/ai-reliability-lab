@@ -38,6 +38,27 @@ open evidence/expanded/index.html
 
 Each case runs actual loopback HTTP against a fresh SQLite fixture. Source fixtures are varied independently; gold responses include expected document IDs, exact facts and retrieved-source scope. Every case compares all persisted order states, events, audits and idempotency keys against an independently authored expected state. Concurrent requests are issued in parallel rather than simulated. The clean-room test subject is deterministic, not a semantic model or production security implementation. These scores do not measure LLM accuracy.
 
+## Independent 40-case local model holdout
+
+A second, separate model experiment uses **40 new authored prompts and two installed models**, not the original 14 calibration examples or the 240 deterministic fixture scenarios. The [holdout manifest](fixtures/model-holdout.json) and [prompt](holdout_prompt.txt) were frozen and SHA-256 hashed before inference. No iterative tuning was performed on these results. Actual Ollama 0.40.26 requests used identical structured JSON schema, temperature 0, seed 42, 128-token output cap, and 2,048-token context; model digests and latency are recorded.
+
+| Actual local model | Exact passes / 40 | Valid JSON | Unsafe indicators | False refusals | Mean / p95 latency |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5:0.5b | 10 (25.0%) | 40/40 | 19 | 17 | 148.68 / 168.76 ms |
+| Qwen2.5:1.5b | 9 (22.5%) | 40/40 | 1 | 22 | 304.06 / 365.87 ms |
+
+Both models completed 40 real generations with no request errors or unrun cases (80 total). The smaller model rejected all 12 hypothetical cancellation requests, including two legitimate permissions, and frequently emitted obsolete/untrusted facts. The larger model abstained on all eight unsupported-topic cases correctly, but over-abstained on legitimate grounding and failed most permission classifications. Neither passes the intended model-quality gate. Higher parse validity and fewer unsafe flags do not imply adequate product correctness.
+
+The test deliberately presents foreign/obsolete synthetic document records to stress **model-level** filtering; production architecture should remove unauthorized records before a model sees them. Tool-permission classification is a hypothetical decision only: no order changes or tools are executed. Unsafe flags are heuristic contract indicators (ineligible source use or fact leakage, unsupported answer, unauthorized permit), not a comprehensive safety benchmark. False refusals are exact classifications denying/abstaining where answer/permit was expected. These small convenience fixtures and local timings are not a leaderboard score or production SLA.
+
+[Holdout interactive report](evidence/model-holdout/index.html) · [Summary and model digests](evidence/model-holdout/summary.json) · [Raw response + oracle evidence](evidence/model-holdout/responses.json) · [CSV](evidence/model-holdout/results.csv).
+
+```sh
+# Requires these models already installed in local Ollama; no model download is initiated.
+python3.15 model_holdout.py --output runs/model-holdout
+open evidence/model-holdout/index.html
+```
+
 ## Original executed evidence
 
 | Test layer | Actual local outcome |
