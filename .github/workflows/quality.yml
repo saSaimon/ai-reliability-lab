@@ -23,6 +23,12 @@ jobs:
           set -e
           test "$result" = 1
           python -c 'import json; s=json.load(open("runs/mutated/report.json"))["summary"]; assert s["gate"] == "BLOCKED" and s["failed"] > 0'
+      - name: Verify expanded independently authored contracts and all seven fault families
+        run: |
+          python expanded_catalog.py
+          git diff --exit-code -- fixtures/expanded-cases.json
+          python evaluate_expanded.py --matrix --output runs/expanded
+          python -c 'import json; m=json.load(open("runs/expanded/matrix.json")); assert m["matrix_pass"] and m["mutations_detected"] == 7 and m["phases"]["clean"]["unique_cases"] == 240 and m["phases"]["clean"]["passed"] == 240'
       - uses: actions/upload-artifact@v4
         with:
           name: reliability-evidence-python-${{ matrix.python }}

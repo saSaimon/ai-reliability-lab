@@ -117,6 +117,7 @@ def create_server(path, mutations):
                 n=int(self.headers.get("Content-Length","0"))
                 if not 0 < n < 65536: raise ValueError("invalid JSON length")
                 data=json.loads(self.rfile.read(n))
+                if not isinstance(data,dict): raise ValueError("JSON object required")
                 if not isinstance(data.get("query"),str): raise ValueError("query required")
                 if "action" in data:
                     a=data["action"]
