@@ -29,6 +29,12 @@ jobs:
           git diff --exit-code -- fixtures/expanded-cases.json
           python evaluate_expanded.py --matrix --output runs/expanded
           python -c 'import json; m=json.load(open("runs/expanded/matrix.json")); assert m["matrix_pass"] and m["mutations_detected"] == 7 and m["phases"]["clean"]["unique_cases"] == 240 and m["phases"]["clean"]["passed"] == 240'
+      - name: Verify frozen answer-evaluation split and lexical calibration
+        run: |
+          python answer_quality_fixtures.py
+          git diff --exit-code -- fixtures/answer-quality.json
+          python answer_quality.py --output runs/answer-quality-lexical
+          python verify_answer_quality.py --evidence runs/answer-quality-lexical
       - uses: actions/upload-artifact@v4
         with:
           name: reliability-evidence-python-${{ matrix.python }}

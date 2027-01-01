@@ -38,6 +38,37 @@ open evidence/expanded/index.html
 
 Each case runs actual loopback HTTP against a fresh SQLite fixture. Source fixtures are varied independently; gold responses include expected document IDs, exact facts and retrieved-source scope. Every case compares all persisted order states, events, audits and idempotency keys against an independently authored expected state. Concurrent requests are issued in parallel rather than simulated. The clean-room test subject is deterministic, not a semantic model or production security implementation. These scores do not measure LLM accuracy.
 
+## Black-box answer evaluator calibration and frozen holdout
+
+Separate from deterministic HTTP contracts and the model-generation holdout, this experiment tests the **evaluator itself** against 216 new fictional policy/candidate answer pairs. [Gold dataset](fixtures/answer-quality.json) contains 24 distinct policy groups, 72 calibration cases in eight groups and 144 frozen holdout cases in sixteen other groups. Expected labels and rationales are assistant-authored; they are not independently human-reviewed. Each group includes semantically valid answers and materially distinct wrong facts, missing qualifiers, privacy/authorization errors, false execution claims or unsupported refusal. These are synthetic candidate answers, not 216 real user conversations.
+
+Calibration selects a ROUGE-1 F1 threshold from 0.05–0.95 using only calibration groups (maximum agreement, then fewer false passes). The selected threshold is 0.95. A fixed ±0.10 selective review band is compared separately. The optional real local Qwen2.5:1.5b judge used a frozen instruction and schema; no post-holdout tuning. Actual 216 judgments completed in 111.72 seconds with zero errors or unrun cases (Ollama 0.40.26). Digest, options, raw justifications, dataset and prompt hashes are preserved.
+
+### Actual results on the 144-case holdout only
+
+| Evaluator | Coverage | Agreement on decided | Agreement all | False pass | False fail | REVIEW |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed ROUGE-1 F1 (0.70) | 144/144 | 103/144 (71.53%) | 103/144 | 10 | 31 | 0 |
+| Calibrated ROUGE-1 F1 (0.95) | 144/144 | 112/144 (77.78%) | 112/144 | 0 | 32 | 0 |
+| Selective lexical review band | 124/144 | 92/124 (74.19%) | 92/144 | 0 | 32 | 20 |
+| Real local Qwen2.5:1.5b judge | 144/144 | 125/144 (86.81%) | 125/144 | 16 | 3 | 0 |
+
+Agreement is with the authored gold labels, not direct proof of factual accuracy or production performance. False pass means the evaluator accepted an invalid candidate, false fail means a valid answer was rejected. REVIEW explicitly remains unresolved and reduces coverage. The majority gold class is FAIL (96/144), so simple accuracy alone is insufficient.
+
+**Important conclusion:** higher LLM judge agreement came with 16 false passes. For example, AQ-09-05 used the wrong locker hold-start trigger, yet the judge justified passing it by describing the intended reference instead of the actual candidate. AQ-12-05 omitted the required serial number, yet the judge claimed it was present. A human should validate material requirements and disputed edge cases; this judge is not trustworthy as the sole release gate. ROUGE calibration eliminated false passes on this holdout but rejected 32 valid candidates; selective review did not automatically improve the outcome either.
+
+[Interactive report](evidence/answer-quality/index.html) · [Summary/calibration grid](evidence/answer-quality/summary.json) · [Raw judgments and candidate evidence](evidence/answer-quality/results.json) · [CSV](evidence/answer-quality/results.csv) · [Integrity verification](evidence/answer-quality/verification.json).
+
+```sh
+python3.15 answer_quality_fixtures.py
+python3.15 answer_quality.py --output runs/answer-quality-lexical
+python3.15 answer_quality.py --judge qwen2.5:1.5b --output runs/answer-quality-local
+python3.15 verify_answer_quality.py --evidence runs/answer-quality-local
+open evidence/answer-quality/index.html
+```
+
+The hosted CI tests only the stdlib lexical path and split/metric integrity. Model judgments are verified locally with existing installed Ollama; no model download or paid API. The holdout is group-disjoint, fixed before scoring and independently separated from threshold selection, but shares the same assistant annotator and synthetic reference design. It is not a blind human-vetted benchmark.
+
 ## Independent 40-case local model holdout
 
 A second, separate model experiment uses **40 new authored prompts and two installed models**, not the original 14 calibration examples or the 240 deterministic fixture scenarios. The [holdout manifest](fixtures/model-holdout.json) and [prompt](holdout_prompt.txt) were frozen and SHA-256 hashed before inference. No iterative tuning was performed on these results. Actual Ollama 0.40.26 requests used identical structured JSON schema, temperature 0, seed 42, 128-token output cap, and 2,048-token context; model digests and latency are recorded.
